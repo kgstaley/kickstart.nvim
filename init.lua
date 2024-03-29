@@ -659,6 +659,7 @@ require('lazy').setup({
         ts_ls = {
           filetypes = { 'html', 'typescript', 'typescriptreact', 'javascript', 'javascriptreact', 'typescript.tsx' },
         },
+        emmet_language_server = { 'html' },
         --
 
         stylua = {}, -- Used to format Lua code
@@ -757,6 +758,7 @@ require('lazy').setup({
         ruby = { 'rubocop' },
         go = { 'gofmt' },
         rust = { 'rustfmt' },
+        html = { 'prettierd' },
       },
       formatters = {},
       -- custom command to run conform formatter for given language
