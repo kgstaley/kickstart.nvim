@@ -14,43 +14,44 @@ return {
     },
   },
   config = function()
-    local conform = require('conform')
-    
-    conform.setup({
+    local conform = require 'conform'
+
+    conform.setup {
       notify_on_error = false,
+      -- Changed: Simplified format_on_save to make it more reliable
       format_on_save = function(bufnr)
-        -- Disable "format_on_save lsp_fallback" for languages that don't
-        -- have a well standardized coding style. You can add additional
-        -- languages here or re-enable it for the disabled ones.
+        -- Disable format on save for specific filetypes
         local disable_filetypes = { c = true, cpp = true }
-        local lsp_format_opt
         if disable_filetypes[vim.bo[bufnr].filetype] then
-          lsp_format_opt = 'never'
-        else
-          lsp_format_opt = 'fallback'
+          return
         end
+        -- Return format options for auto-formatting
         return {
           timeout_ms = 500,
-          lsp_format = lsp_format_opt,
+          lsp_format = 'fallback',
         }
       end,
       formatters_by_ft = {
         lua = { 'stylua' },
-        -- Conform can also run multiple formatters sequentially
-        -- python = { "isort", "black" },
-        --
-        -- You can use a sub-list to tell conform to run *until* a formatter
-        -- is found.
-        -- javascript = { { 'prettierd', 'prettier' } }
         javascript = { 'prettierd' },
         typescript = { 'prettierd' },
-        ruby = { 'rubocop' },
+        typescriptreact = { 'prettierd' },
+        javascriptreact = { 'prettierd' },
+        ruby = function(bufnr)
+          -- Simple check for rubocop config in project
+          if vim.fn.findfile('.rubocop.yml', '.;') ~= '' or vim.fn.findfile('.rubocop.yaml', '.;') ~= '' then
+            return { 'rubocop' }
+          end
+
+          -- Default to standardrb
+          return { 'standardrb' }
+        end,
         go = { 'gofmt' },
         rust = { 'rustfmt' },
         html = { 'prettierd' },
       },
       formatters = {},
-    })
+    }
 
     -- Custom command to run conform formatter for given language
     vim.api.nvim_create_user_command('Format', function(args)
@@ -62,7 +63,7 @@ return {
           ['end'] = { args.line2, end_line:len() },
         }
       end
-      conform.format({ async = true, lsp_fallback = true, range = range })
+      conform.format { async = true, lsp_fallback = true, range = range }
     end, { range = true })
   end,
 }
