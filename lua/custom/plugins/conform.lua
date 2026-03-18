@@ -2,7 +2,7 @@ return {
   -- Autoformat
   'stevearc/conform.nvim',
   event = { 'BufWritePre' },
-  cmd = { 'ConformInfo' },
+  cmd = { 'ConformInfo', 'Format' },
   keys = {
     {
       '<leader>f',
@@ -25,7 +25,14 @@ return {
         if disable_filetypes[vim.bo[bufnr].filetype] then
           return
         end
-        -- Return format options for auto-formatting
+        -- Ruby formatters (rubocop, standardrb) are slow — use a longer timeout
+        local slow_filetypes = { ruby = true }
+        if slow_filetypes[vim.bo[bufnr].filetype] then
+          return {
+            timeout_ms = 10000,
+            lsp_format = 'fallback',
+          }
+        end
         return {
           timeout_ms = 500,
           lsp_format = 'fallback',
@@ -33,10 +40,30 @@ return {
       end,
       formatters_by_ft = {
         lua = { 'stylua' },
-        javascript = { 'prettierd' },
-        typescript = { 'prettierd' },
-        typescriptreact = { 'prettierd' },
-        javascriptreact = { 'prettierd' },
+        javascript = function(bufnr)
+          if vim.fn.findfile('biome.jsonc', '.;') ~= '' or vim.fn.findfile('biome.json', '.;') ~= '' then
+            return { 'biome' }
+          end
+          return { 'prettierd' }
+        end,
+        typescript = function(bufnr)
+          if vim.fn.findfile('biome.jsonc', '.;') ~= '' or vim.fn.findfile('biome.json', '.;') ~= '' then
+            return { 'biome' }
+          end
+          return { 'prettierd' }
+        end,
+        typescriptreact = function(bufnr)
+          if vim.fn.findfile('biome.jsonc', '.;') ~= '' or vim.fn.findfile('biome.json', '.;') ~= '' then
+            return { 'biome' }
+          end
+          return { 'prettierd' }
+        end,
+        javascriptreact = function(bufnr)
+          if vim.fn.findfile('biome.jsonc', '.;') ~= '' or vim.fn.findfile('biome.json', '.;') ~= '' then
+            return { 'biome' }
+          end
+          return { 'prettierd' }
+        end,
         ruby = function(bufnr)
           -- Simple check for rubocop config in project
           if vim.fn.findfile('.rubocop.yml', '.;') ~= '' or vim.fn.findfile('.rubocop.yaml', '.;') ~= '' then
