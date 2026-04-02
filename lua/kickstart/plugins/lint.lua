@@ -13,6 +13,10 @@ return {
       terraform = { 'tflint' },
       json = { 'jsonlint' },
       javascript = { 'eslint_d' },
+      typescript = { 'eslint_d' },
+      typescriptreact = { 'eslint_d' },
+      go = { 'golangcilint' },
+      lua = { 'luacheck' },
     }
 
     -- Create autocommand which carries out the actual linting
