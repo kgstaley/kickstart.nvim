@@ -266,8 +266,13 @@ return { -- LSP Plugins
       -- for you, so that they are available from within Neovim.
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
-        'stylua', -- Used to format Lua code
-        'rubocop', -- Ruby linter/formatter (pairs great with ruby_lsp)
+        'stylua',        -- Lua formatter
+        'rubocop',       -- Ruby linter/formatter
+        'prettierd',     -- JS/TS/HTML/CSS formatter (used by conform)
+        'goimports',     -- Go formatter (used by conform)
+        'golangci-lint', -- Go linter (used by nvim-lint)
+        'luacheck',      -- Lua linter (used by nvim-lint)
+        'eslint_d',      -- JS/TS linter (used by nvim-lint)
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
