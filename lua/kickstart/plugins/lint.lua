@@ -8,11 +8,15 @@ return {
   config = function()
     local lint = require 'lint'
     lint.linters_by_ft = {
-      markdown = { 'markdownlint' }, -- Make sure to install `markdownlint` via mason / npm
+      markdown = { 'markdownlint' },
       ruby = { 'rubocop' },
       terraform = { 'tflint' },
       json = { 'jsonlint' },
       javascript = { 'eslint_d' },
+      typescript = { 'eslint_d' },
+      typescriptreact = { 'eslint_d' },
+      go = { 'golangcilint' },
+      lua = { 'luacheck' },
     }
 
     -- Create autocommand which carries out the actual linting
