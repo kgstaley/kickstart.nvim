@@ -122,6 +122,9 @@ vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
 -- Enable break indent
 vim.o.breakindent = true
+-- enable soft line wrapping at word boundaries
+vim.o.wrap = true
+vim.o.linebreak = true
 
 -- Enable undo/redo changes even after closing and reopening a file
 vim.o.undofile = true
